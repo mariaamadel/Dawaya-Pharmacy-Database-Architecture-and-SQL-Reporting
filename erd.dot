@@ -1,0 +1,61 @@
+digraph ERD {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=10, pad=0.3, nodesep=0.45, ranksep=1.1];
+  node [shape=none, fontname="Helvetica", fontsize=8, margin=0];
+  edge [fontname="Helvetica", fontsize=7, arrowhead=none];
+
+  branches [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>branches</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>branch_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT">branch_name</TD></TR>
+    <TR><TD ALIGN="LEFT">branch_address</TD></TR></TABLE>>];
+
+  pharmacists [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>pharmacists</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>pharmacist_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT">pharmacist_name</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>branch_id</B> FK</TD></TR></TABLE>>];
+
+  sales [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>sales</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>transaction_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT">transaction_date</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>branch_id</B> FK</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>pharmacist_id</B> FK</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>customer_id</B> FK NULL</TD></TR>
+    <TR><TD ALIGN="LEFT">payment_method</TD></TR></TABLE>>];
+
+  customers [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>customers</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>customer_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT">customer_name</TD></TR>
+    <TR><TD ALIGN="LEFT">customer_phone</TD></TR></TABLE>>];
+
+  saleitems [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>sale_items</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>sale_item_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>transaction_id</B> FK</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>product_id</B> FK</TD></TR>
+    <TR><TD ALIGN="LEFT">quantity_sold</TD></TR>
+    <TR><TD ALIGN="LEFT">unit_price</TD></TR>
+    <TR><TD ALIGN="LEFT">line_total</TD></TR></TABLE>>];
+
+  products [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>products</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>product_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT">product_name</TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#fdf1d6"><B>category_id</B> FK</TD></TR>
+    <TR><TD ALIGN="LEFT">current_unit_price</TD></TR></TABLE>>];
+
+  categories [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#1f3864"><FONT COLOR="white"><B>categories</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT" BGCOLOR="#dce6f1"><B>category_id</B> PK</TD></TR>
+    <TR><TD ALIGN="LEFT">category_name</TD></TR></TABLE>>];
+
+  branches -> pharmacists [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+  branches -> sales      [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+  pharmacists -> sales   [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+  customers -> sales     [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+  sales -> saleitems     [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+  products -> saleitems  [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+  categories -> products [label="1:N", arrowtail=tee, dir=both, arrowhead=crow];
+}
